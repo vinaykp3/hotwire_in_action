@@ -1,0 +1,10 @@
+<%= turbo_stream_from current_user, :task_lists %>
+
+<h1>Task Lists</h1>
+
+<div id="task_lists">
+  <%= render partial: "task_lists/task_list", collection: @task_lists, as: :task_list %>
+</div>
+
+<h2>New Task List</h2>
+<%= render partial: "task_lists/form", locals: { task_list: @task_list } %>

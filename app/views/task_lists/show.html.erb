@@ -1,0 +1,30 @@
+<%= turbo_stream_from @task_list %>
+
+<h1 id="task_list_header"><%= @task_list.name %></h1>
+
+<p id="completion_count">
+  <%= @task_list.tasks.where(completed: true).count %> / <%= @task_list.tasks.count %> completed
+</p>
+
+<div data-controller="filter" data-filter-url-value="<%= task_list_tasks_path(@task_list) %>">
+  <div class="filter-controls">
+    <button data-filter-target="filterButton" data-filter-value="all" data-action="click->filter#filter" class="active">All</button>
+    <button data-filter-target="filterButton" data-filter-value="active" data-action="click->filter#filter">Active</button>
+    <button data-filter-target="filterButton" data-filter-value="completed" data-action="click->filter#filter">Completed</button>
+  </div>
+
+  <div class="sort-controls">
+    <select data-filter-target="sortSelect" data-action="change->filter#sort">
+      <option value="created_at">Sort by Created</option>
+      <option value="due_date">Sort by Due Date</option>
+      <option value="priority">Sort by Priority</option>
+    </select>
+  </div>
+</div>
+
+<%= render partial: "tasks/tasks_list", locals: { tasks: @tasks, task_list: @task_list } %>
+
+<h2>New Task</h2>
+<%= render partial: "tasks/form", locals: { task: @task_list.tasks.build, task_list: @task_list } %>
+
+<%= link_to "Back to Task Lists", task_lists_path %>

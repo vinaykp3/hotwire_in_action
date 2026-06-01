@@ -1,0 +1,14 @@
+<%= turbo_frame_tag task_list do %>
+  <div class="task-list-item">
+    <div class="task-list-info">
+      <%= link_to task_list.name, task_list_path(task_list) %>
+      <span id="<%= dom_id(task_list, :task_count) %>" class="task-count">
+        <%= pluralize(task_list.tasks.count, "task") %>
+      </span>
+    </div>
+    <div class="task-list-actions">
+      <%= link_to "Edit", edit_task_list_path(task_list), data: { turbo_frame: dom_id(task_list) } %>
+      <%= button_to "Delete", task_list_path(task_list), method: :delete %>
+    </div>
+  </div>
+<% end %>

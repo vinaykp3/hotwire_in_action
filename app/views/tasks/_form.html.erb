@@ -1,0 +1,34 @@
+<%= turbo_frame_tag(task.persisted? ? task : "new_task_form") do %>
+  <%= form_with(model: [task_list, task], class: "task-form", data: task.persisted? ? {} : { controller: "form-reset" }) do |form| %>
+    <% if task.errors.any? %>
+      <div class="error-messages">
+        <% task.errors.full_messages.each do |message| %>
+          <p class="error"><%= message %></p>
+        <% end %>
+      </div>
+    <% end %>
+
+    <div class="form-group">
+      <%= form.text_field :title, placeholder: "Task title", required: true %>
+    </div>
+
+    <div class="form-group">
+      <%= form.text_area :description, placeholder: "Description (optional)" %>
+    </div>
+
+    <div class="form-group">
+      <%= form.date_field :due_date %>
+    </div>
+
+    <div class="form-group">
+      <%= form.select :priority, Task.priorities.keys.map { |p| [p.capitalize, p] } %>
+    </div>
+
+    <div class="form-actions">
+      <%= form.submit task.persisted? ? "Update Task" : "Add Task" %>
+      <% if task.persisted? %>
+        <%= link_to "Cancel", task_list_task_path(task_list, task), data: { turbo_stream: true } %>
+      <% end %>
+    </div>
+  <% end %>
+<% end %>

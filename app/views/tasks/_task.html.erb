@@ -1,0 +1,23 @@
+<%= turbo_frame_tag task do %>
+  <div id="<%= dom_id(task) %>" class="task-item"
+       data-controller="task-completion"
+       data-task-completion-completed-value="<%= task.completed? %>">
+    <div class="task-content">
+      <%= button_to toggle_task_list_task_path(task_list, task), method: :patch, class: "task-toggle" do %>
+        <input type="checkbox" <%= "checked" if task.completed? %> tabindex="-1">
+      <% end %>
+      <span class="task-title"><%= task.title %></span>
+      <% if task.priority != "low" %>
+        <span class="task-priority task-priority-<%= task.priority %>"><%= task.priority %></span>
+      <% end %>
+      <% if task.due_date.present? %>
+        <span class="task-due-date"><%= task.due_date %></span>
+      <% end %>
+    </div>
+    <div class="task-actions">
+      <%= link_to "Edit", edit_task_list_task_path(task_list, task), data: { turbo_stream: true } %>
+      <%= button_to "Delete", task_list_task_path(task_list, task), method: :delete,
+          data: { turbo_stream: true, controller: "confirmation", action: "click->confirmation#confirm" } %>
+    </div>
+  </div>
+<% end %>

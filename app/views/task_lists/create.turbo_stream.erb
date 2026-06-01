@@ -1,0 +1,7 @@
+<%= turbo_stream.append "task_lists" do %>
+  <%= render partial: "task_lists/task_list", locals: { task_list: @task_list } %>
+<% end %>
+
+<%= turbo_stream.replace "new_task_list_form" do %>
+  <%= render partial: "task_lists/form", locals: { task_list: TaskList.new } %>
+<% end %>

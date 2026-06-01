@@ -1,0 +1,23 @@
+<%= turbo_frame_tag task_list.persisted? ? task_list : "new_task_list_form" do %>
+  <%= form_with(model: task_list) do |form| %>
+    <% if task_list.errors.any? %>
+      <div class="errors">
+        <% task_list.errors.full_messages.each do |message| %>
+          <p><%= message %></p>
+        <% end %>
+      </div>
+    <% end %>
+
+    <div class="field">
+      <%= form.label :name %>
+      <%= form.text_field :name %>
+    </div>
+
+    <div class="actions">
+      <%= form.submit task_list.persisted? ? "Update" : "Create Task List" %>
+      <% if task_list.persisted? %>
+        <%= link_to "Cancel", task_list_path(task_list), data: { turbo_frame: dom_id(task_list) } %>
+      <% end %>
+    </div>
+  <% end %>
+<% end %>
